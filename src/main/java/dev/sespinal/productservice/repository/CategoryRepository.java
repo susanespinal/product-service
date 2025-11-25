@@ -1,0 +1,9 @@
+package dev.sespinal.productservice.repository;
+
+import dev.sespinal.productservice.model.Category;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface CategoryRepository extends JpaRepository<Category, Long> {
+
+  boolean existsByNameIgnoreCase(String name);
+}
