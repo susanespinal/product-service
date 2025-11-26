@@ -1,9 +1,18 @@
 server:
   port: 9090
+info:
+  app:
+    name: Product Service
+    description: Microservicio de gestión de productos
+    version: 1.0.0
+  env:
+    enabled: true
 
 spring:
+  application:
+      name: product-service
   datasource:
-    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:3000}/${DB_NAME:ecommerce_orders}
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:3000}/${DB_NAME:ecommerce}
     username: ${DB_USER:postgres}
     password: ${DB_PASSWORD:postgres}
   jpa:
@@ -26,3 +35,15 @@ spring:
 logging:
   level:
     org.hibernate.SQL: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,env
+  endpoint:
+    health:
+      show-details: always
+  health:
+    kafka:
+      enabled: true
