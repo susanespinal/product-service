@@ -2,6 +2,8 @@ package dev.sespinal.productservice.controller;
 
 import dev.sespinal.productservice.dto.ProductRequest;
 import dev.sespinal.productservice.dto.ProductResponse;
+import dev.sespinal.productservice.model.Product;
+import dev.sespinal.productservice.repository.ProductRepository;
 import dev.sespinal.productservice.service.ProductService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -22,9 +24,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class ProductController {
 
   private final ProductService service;
+  private final ProductRepository productRepository;
 
-  public ProductController(ProductService service) {
+  public ProductController(ProductService service, ProductRepository productRepository) {
     this.service = service;
+    this.productRepository = productRepository;
   }
 
   @GetMapping
@@ -33,9 +37,16 @@ public class ProductController {
     return ResponseEntity.ok(service.findAll(name));
   }
 
+//  @GetMapping("/{id}")
+//  public ResponseEntity<ProductResponse> findById(@PathVariable Long id) {
+//    return ResponseEntity.ok(service.findById(id));
+//  }
+
   @GetMapping("/{id}")
-  public ResponseEntity<ProductResponse> findById(@PathVariable Long id) {
-    return ResponseEntity.ok(service.findById(id));
+  public ResponseEntity<Product> getProductById(@PathVariable Long id) {
+    return productRepository.findById(id)
+        .map(ResponseEntity::ok)
+        .orElse(ResponseEntity.notFound().build());
   }
 
   @PostMapping
